@@ -16,6 +16,8 @@ public class RadialOffHandConfig {
 	public boolean excludeHotbar = false; // Excludes hotbar slots
 	public boolean onlyShowConsumables = false; // Show only consumables
 	public boolean showConsumablesFromHotbar = true; // Include consumables from the hotbar even if it's excluded
+	public boolean excludeInventory = false; // Excludes main inventory slots (the 27 slots above the hotbar)
+	public boolean showConsumablesFromInventory = true; // Include consumables from the main inventory even if it's excluded
 	public boolean useMenuBackgroundEffects = true; // Enables or disables the background tint(blur) behind menu.
 	public boolean showSlotBackground = false; // Draws a slot frame behind each item in the radial menu.
 	public boolean useRightClickUnequip = true; // Right click while the radial menu is open moves the offhand item back into the inventory.
@@ -23,6 +25,7 @@ public class RadialOffHandConfig {
 
 	public List<String> consumableWhitelist = new ArrayList<>(); // Item ids that always count as consumables (e.g. "minecraft:spyglass")
 	public List<String> consumableBlacklist = new ArrayList<>(); // Item ids that never count as consumables
+	public List<Integer> hiddenSlots = new ArrayList<>(); // Inventory slot ids (0-8 hotbar, 9-35 main) never shown in the radial menu
 
 	public List<String> getConsumableWhitelist() {
 		if (consumableWhitelist == null) consumableWhitelist = new ArrayList<>();
@@ -32,6 +35,11 @@ public class RadialOffHandConfig {
 	public List<String> getConsumableBlacklist() {
 		if (consumableBlacklist == null) consumableBlacklist = new ArrayList<>();
 		return consumableBlacklist;
+	}
+
+	public List<Integer> getHiddenSlots() {
+		if (hiddenSlots == null) hiddenSlots = new ArrayList<>();
+		return hiddenSlots;
 	}
 
 	public UnequipPriority getUnequipPriority() {

@@ -271,11 +271,18 @@ public class MenuScreen extends Screen {
 				continue;
 			}
 
-			if (isHotbarSlot && FileConfigHandler.CONFIG_INSTANCE.excludeHotbar) {
-				boolean isConsumable = !stack.isEmpty() && MenuUtils.isConsumable(stack);
+			// Slots the player picked to hide never show, not even consumables
+			if (FileConfigHandler.CONFIG_INSTANCE.getHiddenSlots().contains(i)) {
+				continue;
+			}
 
-				// An excluded hotbar still shows its consumables when that option is on
-				if (!(FileConfigHandler.CONFIG_INSTANCE.showConsumablesFromHotbar && isConsumable)) {
+			boolean isExcluded = isHotbarSlot ? FileConfigHandler.CONFIG_INSTANCE.excludeHotbar : FileConfigHandler.CONFIG_INSTANCE.excludeInventory;
+			if (isExcluded) {
+				boolean isConsumable = !stack.isEmpty() && MenuUtils.isConsumable(stack);
+				boolean keepConsumables = isHotbarSlot ? FileConfigHandler.CONFIG_INSTANCE.showConsumablesFromHotbar : FileConfigHandler.CONFIG_INSTANCE.showConsumablesFromInventory;
+
+				// An excluded hotbar or inventory still shows its consumables when that option is on
+				if (!(keepConsumables && isConsumable)) {
 					continue;
 				}
 			}

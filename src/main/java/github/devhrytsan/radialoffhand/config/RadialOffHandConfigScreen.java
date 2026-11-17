@@ -117,11 +117,32 @@ public class RadialOffHandConfigScreen {
 				.setRequirement(() -> rightClickUnequipToggle.getValue() == true)
 				.build();
 
-		var consumablesButton = new ConsumablesButtonEntry(
+		var excludeInventoryToggle = entryBuilder.startBooleanToggle(Component.translatable("config.radialoffhand.option.excludeInventory"), FileConfigHandler.CONFIG_INSTANCE.excludeInventory)
+				.setDefaultValue(false)
+				.setTooltip(Component.translatable("config.radialoffhand.option.excludeInventory.tooltip"))
+				.setSaveConsumer(newValue -> FileConfigHandler.CONFIG_INSTANCE.excludeInventory = newValue)
+				.build();
+
+		var showConsumablesFromInventoryToggle = entryBuilder.startBooleanToggle(Component.translatable("config.radialoffhand.option.showConsumablesFromInventory"), FileConfigHandler.CONFIG_INSTANCE.showConsumablesFromInventory)
+				.setDefaultValue(true)
+				.setTooltip(Component.translatable("config.radialoffhand.option.showConsumablesFromInventory.tooltip"))
+				.setSaveConsumer(newValue -> FileConfigHandler.CONFIG_INSTANCE.showConsumablesFromInventory = newValue)
+				.setRequirement(() -> excludeInventoryToggle.getValue() == true)
+				.build();
+
+		var hiddenSlotsButton = new ScreenButtonEntry(
+				Component.translatable("config.radialoffhand.option.editHiddenSlots"),
+				Component.translatable("config.radialoffhand.option.editHiddenSlots.button"),
+				HiddenSlotsScreen::new);
+
+		var consumablesButton = new ScreenButtonEntry(
 				Component.translatable("config.radialoffhand.option.editConsumables"),
-				Component.translatable("config.radialoffhand.option.editConsumables.button"));
+				Component.translatable("config.radialoffhand.option.editConsumables.button"),
+				ConsumablesScreen::new);
 		// The list only changes anything while one of the consumable filters is on
-		consumablesButton.setRequirement(() -> onlyShowConsumablesToggle.getValue() == true || excludeHotbarToggle.getValue() == true);
+		consumablesButton.setRequirement(() -> onlyShowConsumablesToggle.getValue() == true
+				|| excludeHotbarToggle.getValue() == true
+				|| excludeInventoryToggle.getValue() == true);
 
 		general.addEntry(modEnableToggle);
 		general.addEntry(scaleFactorSlider);
@@ -132,9 +153,12 @@ public class RadialOffHandConfigScreen {
 		general.addEntry(allowMovementToggle);
 		general.addEntry(prioritySortToggle);
 		general.addEntry(excludeHotbarToggle);
+		general.addEntry(showConsumablesFromHotbarToggle);
+		general.addEntry(excludeInventoryToggle);
+		general.addEntry(showConsumablesFromInventoryToggle);
+		general.addEntry(hiddenSlotsButton);
 		general.addEntry(onlyShowConsumablesToggle);
 		general.addEntry(consumablesButton);
-		general.addEntry(showConsumablesFromHotbarToggle);
 		general.addEntry(showMenuBackgroundEffect);
 		general.addEntry(showSlotBackgroundToggle);
 		general.addEntry(rightClickUnequipToggle);

@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 //? if >= 26.1 {
@@ -18,10 +19,11 @@ import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
-// A Cloth Config row with a label on the left and a button on the right that opens the consumables picker.
-// It holds no value of its own: the picker saves its changes immediately.
-public class ConsumablesButtonEntry extends AbstractConfigListEntry<Object> {
+// A Cloth Config row with a label on the left and a button on the right that opens another screen.
+// It holds no value of its own: the opened screen saves its changes immediately.
+public class ScreenButtonEntry extends AbstractConfigListEntry<Object> {
 
 	private static final int BUTTON_WIDTH = 150;
 	private static final int LABEL_COLOR = 0xFFFFFFFF;
@@ -30,12 +32,13 @@ public class ConsumablesButtonEntry extends AbstractConfigListEntry<Object> {
 	private final Button button;
 	private final GuiGraphicsLayer guiContextLayer = new GuiGraphicsLayer();
 
-	public ConsumablesButtonEntry(Component fieldName, Component buttonText) {
+	// screenFactory gets the current screen (to go back to) and returns the screen to open
+	public ScreenButtonEntry(Component fieldName, Component buttonText, Function<Screen, Screen> screenFactory) {
 		super(fieldName, false);
 
 		this.button = Button.builder(buttonText, pressed -> {
 			Minecraft client = Minecraft.getInstance();
-			ClientPlayerUtils.setScreen(client, new ConsumablesScreen(ClientPlayerUtils.getScreen(client)));
+			ClientPlayerUtils.setScreen(client, screenFactory.apply(ClientPlayerUtils.getScreen(client)));
 		}).bounds(0, 0, BUTTON_WIDTH, 20).build();
 	}
 
